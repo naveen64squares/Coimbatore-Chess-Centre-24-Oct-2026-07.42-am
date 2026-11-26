@@ -1,5 +1,6 @@
 import { Award, Phone, UserRound } from 'lucide-react';
 import { whatsappBookingUrl } from '@/lib/whatsapp';
+import { Reveal3D, RevealStagger, RevealItem } from '@/components/Motion';
 
 const coaches = [
   {
@@ -116,7 +117,7 @@ export default function Coaches() {
   return (
     <section id="coaches" className="relative py-28 bg-ink-900">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="text-center max-w-2xl mx-auto reveal">
+        <Reveal3D className="text-center max-w-2xl mx-auto">
           <span className="text-xs uppercase tracking-[0.3em] text-gold-600">Our Team</span>
           <h2 className="mt-4 font-display text-4xl lg:text-5xl font-semibold text-ink-50 text-balance">
             The faces behind the centre
@@ -126,14 +127,15 @@ export default function Coaches() {
             tournament and teaching experience. Affiliated with the Coimbatore
             District Chess Association.
           </p>
-        </div>
+        </Reveal3D>
 
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {coaches.map((c, i) => (
-            <article
+        <RevealStagger className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-6" stagger={0.07}>
+          {coaches.map((c) => (
+            <RevealItem
               key={c.name}
-              className="reveal group rounded-2xl overflow-hidden bg-ink-950 border border-ink-700/60 hover:border-gold-500/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-card flex flex-col"
-              style={{ transitionDelay: `${i * 70}ms` }}
+            >
+            <article
+              className="group rounded-2xl overflow-hidden bg-ink-950 border border-ink-700/60 hover:border-gold-500/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-card flex flex-col"
             >
               <div className="relative h-64 overflow-hidden">
                 {c.img ? (
@@ -179,8 +181,9 @@ export default function Coaches() {
                 )}
               </div>
             </article>
+            </RevealItem>
           ))}
-        </div>
+        </RevealStagger>
       </div>
     </section>
   );

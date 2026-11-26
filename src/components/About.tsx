@@ -1,4 +1,5 @@
 import { Target, Eye, Heart } from 'lucide-react';
+import { Reveal3D, RevealStagger, RevealItem } from '@/components/Motion';
 
 const pillars = [
   {
@@ -23,7 +24,7 @@ export default function About() {
     <section id="about" className="relative py-28 bg-ink-950">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="reveal">
+          <Reveal3D>
             <span className="text-xs uppercase tracking-[0.3em] text-gold-600">
               About the Centre
             </span>
@@ -64,14 +65,15 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal3D>
 
-          <div className="reveal grid gap-5">
-            {pillars.map((p, i) => (
-              <div
+          <RevealStagger className="grid gap-5" stagger={0.12}>
+            {pillars.map((p) => (
+              <RevealItem
                 key={p.title}
+              >
+              <div
                 className="group relative rounded-2xl border border-ink-700/60 bg-ink-900/50 p-7 hover:border-gold-500/40 hover:bg-ink-900/80 hover:shadow-card transition-all duration-400"
-                style={{ transitionDelay: `${i * 60}ms` }}
               >
                 <div className="flex items-start gap-5">
                   <span className="grid place-items-center w-12 h-12 rounded-xl bg-gradient-to-br from-gold-500/15 to-gold-600/10 border border-gold-500/30 text-gold-600 group-hover:scale-110 transition-transform duration-300">
@@ -87,8 +89,9 @@ export default function About() {
                   </div>
                 </div>
               </div>
+              </RevealItem>
             ))}
-          </div>
+          </RevealStagger>
         </div>
       </div>
     </section>

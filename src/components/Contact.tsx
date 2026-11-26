@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useSettings } from '@/lib/settings';
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
+import { Reveal3D } from '@/components/Motion';
 
 const formats = [
   { id: 'offline', label: 'Offline Classes (Coimbatore Centre)', priceInr: 1600, period: '/ month' },
@@ -122,7 +123,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative py-28 bg-gradient-to-b from-ink-900 to-ink-950">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="text-center max-w-2xl mx-auto reveal">
+        <Reveal3D className="text-center max-w-2xl mx-auto">
           <span className="text-xs uppercase tracking-[0.3em] text-gold-600">Book a Trial</span>
           <h2 className="mt-4 font-display text-4xl lg:text-5xl font-semibold text-ink-50 text-balance">
             Reserve your free trial in 3 steps
@@ -130,10 +131,10 @@ export default function Contact() {
           <p className="mt-4 text-ink-300">
             Fill in the details and we&apos;ll confirm your slot on WhatsApp instantly.
           </p>
-        </div>
+        </Reveal3D>
 
         <div className="mt-14 grid lg:grid-cols-5 gap-8">
-          <div className="lg:col-span-2 reveal space-y-4">
+          <Reveal3D className="lg:col-span-2 space-y-4" delay={0.1}>
             {contactInfo.map((c) => (
               <div key={c.label} className="flex items-start gap-4 rounded-2xl border border-ink-700/60 bg-ink-900/50 p-5 hover:border-gold-500/30 transition-colors shadow-soft">
                 <span className="grid place-items-center w-11 h-11 rounded-xl bg-gold-500/15 text-gold-600 border border-gold-500/25 flex-shrink-0">
@@ -145,9 +146,9 @@ export default function Contact() {
                 </div>
               </div>
             ))}
-          </div>
+          </Reveal3D>
 
-          <div className="lg:col-span-3 reveal space-y-4">
+          <Reveal3D className="lg:col-span-3 space-y-4" delay={0.2}>
             <form onSubmit={handleSubmit} className="rounded-2xl border border-ink-700/60 bg-ink-900/60 p-8 shadow-card">
               {/* Step indicator */}
               <div className="flex items-center justify-between mb-8">
@@ -304,7 +305,7 @@ export default function Contact() {
               <MapPin className="h-5 w-5" />
               Get Directions on Google Maps
             </a>
-          </div>
+          </Reveal3D>
         </div>
       </div>
     </section>

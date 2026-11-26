@@ -12,6 +12,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { Reveal3D } from '@/components/Motion';
 
 type Photo = {
   id: string;
@@ -220,7 +221,7 @@ export default function Gallery() {
   return (
     <section id="gallery" className="relative py-28 bg-gradient-to-b from-ink-900 to-ink-950">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="text-center max-w-2xl mx-auto reveal">
+        <Reveal3D className="text-center max-w-2xl mx-auto">
           <span className="text-xs uppercase tracking-[0.3em] text-gold-600">News & Gallery</span>
           <h2 className="mt-4 font-display text-4xl lg:text-5xl font-semibold text-ink-50 text-balance">
             Tournaments, trophies & moments
@@ -229,9 +230,9 @@ export default function Gallery() {
             A peek into life at the centre — flip through highlights with the arrows or your
             keyboard.
           </p>
-        </div>
+        </Reveal3D>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 reveal">
+        <Reveal3D className="mt-10 flex flex-wrap items-center justify-between gap-4" delay={0.15}>
           <div className="flex flex-wrap gap-2">
             {FILTERS.map((f) => (
               <button
@@ -257,7 +258,7 @@ export default function Gallery() {
           >
             <Plus className="w-4 h-4" /> Admin
           </button>
-        </div>
+        </Reveal3D>
 
         {loading ? (
           <div className="mt-14 grid place-items-center py-20">
