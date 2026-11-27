@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Globe, ChevronDown, Check, DollarSign } from 'lucide-react';
-import { useSettings, type Currency, type TimeZone } from '@/lib/settings';
+import { Globe, ChevronDown, Check } from 'lucide-react';
+import { useSettings, type TimeZone } from '@/lib/settings';
 
 const TIMEZONES: { id: TimeZone; label: string; flag: string }[] = [
   { id: 'IST', label: 'India (IST)', flag: 'IN' },
@@ -21,7 +21,7 @@ function FlagBadge({ code }: { code: string }) {
 }
 
 export default function TopBar() {
-  const { timeZone, setTimeZone, currency, setCurrency, tzLabel } = useSettings();
+  const { timeZone, setTimeZone, tzLabel } = useSettings();
   const [tzOpen, setTzOpen] = useState(false);
   const tzRef = useRef<HTMLDivElement>(null);
 
@@ -67,25 +67,13 @@ export default function TopBar() {
           )}
         </div>
 
-        {/* Right: currency toggle */}
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:inline text-ink-400">Currency:</span>
-          <div className="inline-flex rounded-full bg-ink-800 border border-ink-700/60 p-0.5">
-            {(['INR', 'USD'] as Currency[]).map((c) => (
-              <button
-                key={c}
-                onClick={() => setCurrency(c)}
-                className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
-                  currency === c
-                    ? 'bg-gradient-to-r from-gold-500 to-gold-400 text-white'
-                    : 'text-ink-300 hover:text-gold-700'
-                }`}
-              >
-                {c === 'INR' ? <span>₹ INR</span> : <><DollarSign className="w-3 h-3" />USD</>}
-              </button>
-            ))}
-          </div>
-        </div>
+        {/* Right: contact quick link */}
+        <a
+          href="#contact"
+          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-ink-200 hover:text-gold-700 hover:bg-gold-500/10 transition-colors"
+        >
+          <span className="text-[11px] font-medium">Book a Trial</span>
+        </a>
       </div>
     </div>
   );

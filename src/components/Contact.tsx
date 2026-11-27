@@ -6,10 +6,10 @@ import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
 import { Reveal3D } from '@/components/Motion';
 
 const formats = [
-  { id: 'offline', label: 'Offline Classes (Coimbatore Centre)', priceInr: 1600, period: '/ month' },
-  { id: 'online-group-8', label: 'Online Group — 8 Students', priceInr: 1500, period: '/ month' },
-  { id: 'online-group-4', label: 'Online Group — 4 Students', priceInr: 3500, period: '/ 8 classes' },
-  { id: 'online-private', label: 'Online Private (1-on-1)', priceInr: 6400, period: '/ 8 classes' },
+  { id: 'offline', label: 'Offline Classes (Coimbatore Centre)' },
+  { id: 'online-group-8', label: 'Online Group — 8 Students' },
+  { id: 'online-group-4', label: 'Online Group — 4 Students' },
+  { id: 'online-private', label: 'Online Private (1-on-1)' },
 ];
 
 const levels = [
@@ -43,7 +43,7 @@ const contactInfo = [
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function Contact() {
-  const { formatPrice, convertTime, tzLabel } = useSettings();
+  const { convertTime, tzLabel } = useSettings();
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -203,7 +203,7 @@ export default function Contact() {
                       {formats.map((f) => (
                         <button key={f.id} type="button" onClick={() => update('format', f.id)} className={`text-left rounded-xl border px-4 py-3 transition-all ${form.format === f.id ? 'border-gold-500 bg-gold-500/10' : 'border-ink-700/60 bg-ink-950 hover:border-gold-500/40'}`}>
                           <div className="text-sm font-medium text-ink-50">{f.label}</div>
-                          <div className="text-xs text-gold-700 mt-0.5">{formatPrice(f.priceInr)} {f.period}</div>
+                          <div className="text-xs text-gold-700 mt-0.5">Fee on request</div>
                         </button>
                       ))}
                     </div>

@@ -3,6 +3,7 @@ import { MapPin, Clock, Globe, Users, Crown, Video, Wifi } from 'lucide-react';
 import { useSettings } from '@/lib/settings';
 import { whatsappBookingUrl } from '@/lib/whatsapp';
 import { Reveal3D, TiltCard } from '@/components/Motion';
+import { Sparkles } from 'lucide-react';
 
 const ChessPieceIcon = lazy(() => import('@/three/ChessPieceIcon'));
 
@@ -12,8 +13,6 @@ const formats = [
     icon: MapPin,
     name: 'Offline Classes',
     location: 'Coimbatore Centre',
-    priceInr: 1600,
-    period: '/ month',
     scheduleIst: 'Strictly Mon–Sat · 05:30 PM – 07:00 PM (In-Person)',
     detail: 'Weekly 3 classes · Strictly group format',
     language: 'English & Tamil',
@@ -34,8 +33,6 @@ const formats = [
     icon: Video,
     name: 'Online Group — 8 Students',
     location: 'Live Online',
-    priceInr: 1500,
-    period: '/ month',
     scheduleIst: '05:00 PM – 07:30 PM',
     detail: 'Group of 8 students per batch',
     language: 'Tamil Only',
@@ -57,8 +54,6 @@ const formats = [
     icon: Users,
     name: 'Online Group — 4 Students',
     location: 'Live Online',
-    priceInr: 3500,
-    period: '/ 8 classes',
     scheduleIst: 'Flexible slots · 04:30 AM – 11:00 PM (any 1 hour)',
     detail: 'Matched by playing strength',
     language: 'English & Tamil',
@@ -80,8 +75,6 @@ const formats = [
     icon: Crown,
     name: 'Online Private (1-on-1)',
     location: 'Live Online',
-    priceInr: 6400,
-    period: '/ 8 classes',
     scheduleIst: 'Flexible slots · 04:30 AM – 11:00 PM (any 1 hour)',
     detail: 'Fully personalised coaching',
     language: 'English & Tamil',
@@ -90,7 +83,7 @@ const formats = [
     pieceVariant: 'gold' as const,
     features: [
       'One-on-one private coaching',
-      '8 classes per package (or USD $75.00)',
+      '8 classes per package',
       'Flexible slots: 04:30 AM to 11:00 PM IST (any 1 hour, all 7 days)',
       'Customised to local student timezones (US, UK, UAE, SG, IST)',
       'Language: English or Tamil (your choice)',
@@ -101,26 +94,25 @@ const formats = [
 ];
 
 export default function Programs() {
-  const { convertTime, tzLabel, formatPrice } = useSettings();
+  const { convertTime, tzLabel } = useSettings();
 
   return (
     <section id="programs" className="relative py-28 bg-gradient-to-b from-ink-950 to-ink-900">
       <div className="mx-auto max-w-7xl px-6">
         <Reveal3D className="text-center max-w-2xl mx-auto">
-          <span className="text-xs uppercase tracking-[0.3em] text-gold-600">Class Formats & Pricing</span>
+          <span className="text-xs uppercase tracking-[0.3em] text-gold-600">Class Formats</span>
           <h2 className="mt-4 font-display text-4xl lg:text-5xl font-semibold text-ink-50 text-balance">
-            Transparent pricing, flexible formats
+            Flexible coaching formats for every player
           </h2>
           <p className="mt-4 text-ink-300">
             Choose the format that fits you — offline at our Coimbatore centre, or online from anywhere.
-            Times shown in your selected timezone ({tzLabel}); toggle currency using the switch at the top.
+            Times shown in your selected timezone ({tzLabel}). Reach out on WhatsApp for fee details.
           </p>
         </Reveal3D>
 
         <div className="mt-16 grid md:grid-cols-2 gap-6">
           {formats.map((f, i) => {
             const schedule = `${convertTime(f.scheduleIst)} ${tzLabel}`;
-            const price = f.id === 'offline' ? formatPrice(f.priceInr) : formatPrice(f.priceInr);
             return (
               <Reveal3D key={f.id} delay={i * 0.1}>
                 <TiltCard
@@ -158,12 +150,12 @@ export default function Programs() {
                     <h3 className="mt-5 font-display text-xl font-semibold text-ink-50">{f.name}</h3>
                     <p className="mt-1 text-xs uppercase tracking-wider text-ink-300">{f.location}</p>
 
-                    {/* Price with gold accent */}
-                    <div className="mt-3 flex items-baseline gap-2">
-                      <span className={`font-display text-3xl font-bold ${f.highlight ? 'gold-gradient-text' : 'text-gold-400'}`}>
-                        {price}
+                    {/* Fee on request label */}
+                    <div className="mt-3 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-gold-500" />
+                      <span className={`text-sm font-medium ${f.highlight ? 'text-gold-300' : 'text-gold-600'}`}>
+                        Fee Details on Request
                       </span>
-                      <span className="text-sm text-ink-400">{f.period}</span>
                     </div>
 
                     <div className="mt-4 space-y-2 text-sm">
