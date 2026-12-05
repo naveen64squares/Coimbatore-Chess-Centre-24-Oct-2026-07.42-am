@@ -17,6 +17,7 @@ export const COUNTRIES: { name: string; code: string }[] = [
   { name: 'Kenya', code: 'KE' },
   { name: 'Kuwait', code: 'KW' },
   { name: 'Malaysia', code: 'MY' },
+  { name: 'Mali', code: 'ML' },
   { name: 'Netherlands', code: 'NL' },
   { name: 'New Zealand', code: 'NZ' },
   { name: 'Norway', code: 'NO' },
