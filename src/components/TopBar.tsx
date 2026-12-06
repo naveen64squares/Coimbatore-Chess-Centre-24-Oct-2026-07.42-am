@@ -20,7 +20,7 @@ function FlagBadge({ code }: { code: string }) {
   );
 }
 
-export default function TopBar() {
+export function TimezoneSelect() {
   const { timeZone, setTimeZone, tzLabel } = useSettings();
   const [tzOpen, setTzOpen] = useState(false);
   const tzRef = useRef<HTMLDivElement>(null);
@@ -36,44 +36,54 @@ export default function TopBar() {
   const currentTz = TIMEZONES.find((t) => t.id === timeZone) ?? TIMEZONES[0];
 
   return (
-    <div className="sticky top-0 z-[60] bg-ink-950 border-b border-gold-500/20 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 h-10 flex items-center justify-between gap-3 text-xs">
-        {/* Left: timezone */}
-        <div className="relative" ref={tzRef}>
-          <button
-            onClick={() => setTzOpen((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-ink-200 hover:text-gold-700 hover:bg-gold-500/10 transition-colors"
-          >
-            <Globe className="w-3.5 h-3.5 text-gold-600" />
-            <FlagBadge code={currentTz.flag} />
-            <span className="hidden sm:inline">{currentTz.label}</span>
-            <span className="sm:hidden">{tzLabel}</span>
-            <ChevronDown className={`w-3 h-3 transition-transform ${tzOpen ? 'rotate-180' : ''}`} />
-          </button>
-          {tzOpen && (
-            <div className="absolute left-0 top-full mt-1 w-56 rounded-xl bg-ink-900 border border-gold-500/20 shadow-card py-1.5 animate-fade-in">
-              {TIMEZONES.map((t) => (
-                <button
-                  key={t.id}
-                  onClick={() => { setTimeZone(t.id); setTzOpen(false); }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-gold-500/10 transition-colors ${timeZone === t.id ? 'text-gold-700' : 'text-ink-200'}`}
-                >
-                  <FlagBadge code={t.flag} />
-                  <span className="flex-1">{t.label}</span>
-                  {timeZone === t.id && <Check className="w-3.5 h-3.5" />}
-                </button>
-              ))}
-            </div>
-          )}
+    <div className="relative" ref={tzRef}>
+      <button
+        onClick={() => setTzOpen((v) => !v)}
+        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-ink-200 hover:text-gold-700 hover:bg-gold-500/10 transition-colors"
+      >
+        <Globe className="w-3.5 h-3.5 text-gold-600" />
+        <FlagBadge code={currentTz.flag} />
+        <span className="hidden sm:inline">{currentTz.label}</span>
+        <span className="sm:hidden">{tzLabel}</span>
+        <ChevronDown className={`w-3 h-3 transition-transform ${tzOpen ? 'rotate-180' : ''}`} />
+      </button>
+      {tzOpen && (
+        <div className="absolute left-0 top-full mt-1 w-56 rounded-xl bg-ink-900 border border-gold-500/20 shadow-card py-1.5 animate-fade-in z-[70]">
+          {TIMEZONES.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => { setTimeZone(t.id); setTzOpen(false); }}
+              className={`w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-gold-500/10 transition-colors ${timeZone === t.id ? 'text-gold-700' : 'text-ink-200'}`}
+            >
+              <FlagBadge code={t.flag} />
+              <span className="flex-1">{t.label}</span>
+              {timeZone === t.id && <Check className="w-3.5 h-3.5" />}
+            </button>
+          ))}
         </div>
+      )}
+    </div>
+  );
+}
 
-        {/* Right: contact quick link */}
-        <a
-          href="#contact"
-          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-ink-200 hover:text-gold-700 hover:bg-gold-500/10 transition-colors"
-        >
-          <span className="text-[11px] font-medium">Book a Trial</span>
-        </a>
+export default function TopBar({ collapsed }: { collapsed: boolean }) {
+  return (
+    <div
+      className={`overflow-hidden transition-all duration-500 ease-in-out ${
+        collapsed ? 'max-h-0 opacity-0' : 'max-h-16 opacity-100'
+      }`}
+      aria-hidden={collapsed}
+    >
+      <div className="bg-ink-950 border-b border-gold-500/20 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 h-10 flex items-center justify-between gap-3 text-xs">
+          <TimezoneSelect />
+          <a
+            href="#contact"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-ink-200 hover:text-gold-700 hover:bg-gold-500/10 transition-colors"
+          >
+            <span className="text-[11px] font-medium">Book a Trial</span>
+          </a>
+        </div>
       </div>
     </div>
   );

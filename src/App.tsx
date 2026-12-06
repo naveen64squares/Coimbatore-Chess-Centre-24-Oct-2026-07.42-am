@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import TopBar from '@/components/TopBar';
 import Hero from '@/components/Hero';
@@ -17,11 +18,21 @@ const ADMIN_PATH = '/admin-gallery';
 
 function Site() {
   useReveal();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <div className="min-h-screen bg-ink-950 text-ink-100 font-sans">
-      <TopBar />
-      <Navbar />
+      <div className="sticky top-0 z-[60]">
+        <TopBar collapsed={scrolled} />
+        <Navbar scrolled={scrolled} />
+      </div>
       <main>
         <Hero />
         <TrustBar />

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { TimezoneSelect } from '@/components/TopBar';
 
 const links = [
   { href: '#home', label: 'Home' },
@@ -24,26 +25,18 @@ function LogoMark() {
   );
 }
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+export default function Navbar({ scrolled }: { scrolled: boolean }) {
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   return (
     <header
-      className={`sticky top-10 z-50 transition-all duration-500 ${
+      className={`transition-all duration-500 ${
         scrolled
-          ? 'bg-ink-950/90 backdrop-blur-md border-b border-gold-500/20 py-3 shadow-md'
+          ? 'bg-ink-950 border-b border-gold-500/20 shadow-lg py-2'
           : 'bg-ink-950/40 backdrop-blur-sm border-b border-transparent py-4'
       }`}
     >
-      <nav className="mx-auto max-w-7xl px-6 flex items-center justify-between">
+      <nav className="mx-auto max-w-7xl px-6 flex items-center justify-between gap-4">
         <a href="#home" className="flex items-center gap-2.5 group" aria-label="Coimbatore Chess Centre home">
           <LogoMark />
           <span className="flex flex-col leading-tight">
@@ -65,12 +58,15 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <a
-          href="#contact"
-          className="hidden lg:inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-white text-sm font-semibold hover:shadow-glow-gold hover:scale-[1.03] transition-all duration-300"
-        >
-          Book a Trial
-        </a>
+        <div className="hidden lg:flex items-center gap-4">
+          {scrolled && <TimezoneSelect />}
+          <a
+            href="#contact"
+            className="inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-white text-sm font-semibold hover:shadow-glow-gold hover:scale-[1.03] transition-all duration-300"
+          >
+            Book a Trial
+          </a>
+        </div>
 
         <button
           onClick={() => setOpen((v) => !v)}
@@ -87,6 +83,11 @@ export default function Navbar() {
         }`}
       >
         <ul className="mx-6 mt-3 rounded-2xl bg-ink-900/95 border border-gold-500/20 p-4 space-y-1 shadow-card">
+          {scrolled && (
+            <li className="flex justify-center pb-3 mb-2 border-b border-ink-700/50">
+              <TimezoneSelect />
+            </li>
+          )}
           {links.map((l) => (
             <li key={l.href}>
               <a
