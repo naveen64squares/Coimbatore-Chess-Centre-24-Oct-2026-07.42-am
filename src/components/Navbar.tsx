@@ -37,7 +37,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-500 ${
+      className={`sticky top-10 z-50 transition-all duration-500 ${
         scrolled
           ? 'bg-ink-950/90 backdrop-blur-md border-b border-gold-500/20 py-3 shadow-md'
           : 'bg-ink-950/40 backdrop-blur-sm border-b border-transparent py-4'

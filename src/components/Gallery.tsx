@@ -121,7 +121,7 @@ function GalleryCard({ photo, onClick }: { photo: GalleryPhoto; onClick: () => v
           alt={photo.alt}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
         />
       </div>
       <div className="p-5">
