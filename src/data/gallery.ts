@@ -19,7 +19,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     alt: 'Two students smiling beside a table full of chess trophies',
   },
   {
-    image: '/gallery/our-stars-trophies.jpg',
+    image: '/gallery/our-stars-trophies.jpg?v=20261206',
     category: 'Trophy',
     caption: 'Our stars: four young champions with their trophies',
     alt: 'Four children holding chess trophies outdoors',
