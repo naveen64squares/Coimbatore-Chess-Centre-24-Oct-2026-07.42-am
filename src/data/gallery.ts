@@ -7,6 +7,18 @@ export type GalleryPhoto = {
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
+    image: '/gallery/harisha-3rd-place-under-10-girls.jpg',
+    category: 'Tournament',
+    caption: 'Harisha secured 3rd place with 4/9 in the Under 10 Girls category at the 1st International Rapid Rating Chess Tournament, organised by the Coimbatore District Chess Association',
+    alt: 'Harisha, a young chess student, receiving her 3rd place trophy at the 1st International Rapid Rating Chess Tournament',
+  },
+  {
+    image: '/gallery/nitin-6th-place-state-level-chennai.jpg',
+    category: 'Tournament',
+    caption: "Nitin secured 6th place with 4/6 in the State Level Children's Chess Tournament at Mohamed Sathak College of Arts and Science, Chennai",
+    alt: "Nitin, a young chess student, receiving his 6th place trophy at the State Level Children's Chess Tournament in Chennai",
+  },
+  {
     image: '/gallery/chennai-fide-rating-tournament-2026.jpg',
     category: 'Tournament',
     caption: 'Prize presentation at the GKCA & MMCA International FIDE Rating Tournament 2026, Chennai',
