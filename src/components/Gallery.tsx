@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type TouchEvent } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Reveal3D } from '@/components/Motion';
 import { GALLERY_PHOTOS, type GalleryPhoto } from '@/data/gallery';
@@ -9,7 +10,10 @@ type Filter = (typeof FILTERS)[number];
 
 export default function Gallery() {
   const [filter, setFilter] = useState<Filter>('All');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const isSwiping = useRef(false);
 
   const availableFilters = useMemo<Filter[]>(
     () => FILTERS.filter((item) => item === 'All' || GALLERY_PHOTOS.some((photo) => photo.category === item)),
@@ -21,30 +25,63 @@ export default function Gallery() {
     [filter]
   );
 
+  const currentPhoto = filteredPhotos[activeIndex] ?? filteredPhotos[0];
+
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!filteredPhotos.length) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setLightboxIndex(null);
+      if (event.key === 'Escape') {
+        setLightboxOpen(false);
+        return;
+      }
       if (event.key === 'ArrowLeft') {
-        setLightboxIndex((index) => (index === null ? null : (index - 1 + filteredPhotos.length) % filteredPhotos.length));
+        event.preventDefault();
+        setActiveIndex((index) => (index - 1 + filteredPhotos.length) % filteredPhotos.length);
       }
       if (event.key === 'ArrowRight') {
-        setLightboxIndex((index) => (index === null ? null : (index + 1) % filteredPhotos.length));
+        event.preventDefault();
+        setActiveIndex((index) => (index + 1) % filteredPhotos.length);
       }
     };
 
     document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [filteredPhotos.length]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
     };
-  }, [filteredPhotos.length, lightboxIndex]);
+  }, [lightboxOpen]);
 
   function selectFilter(nextFilter: Filter) {
     setFilter(nextFilter);
-    setLightboxIndex(null);
+    setActiveIndex(0);
+    setLightboxOpen(false);
+  }
+
+  function showPrevious() {
+    setActiveIndex((index) => (index - 1 + filteredPhotos.length) % filteredPhotos.length);
+  }
+
+  function showNext() {
+    setActiveIndex((index) => (index + 1) % filteredPhotos.length);
+  }
+
+  function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    if (touchStartX.current === null) return;
+    const distance = event.changedTouches[0]?.clientX - touchStartX.current;
+    isSwiping.current = Math.abs(distance) > 50;
+    if (distance > 50) showPrevious();
+    if (distance < -50) showNext();
+    touchStartX.current = null;
   }
 
   return (
@@ -77,57 +114,142 @@ export default function Gallery() {
           ))}
         </Reveal3D>
 
-        {filteredPhotos.length === 0 ? (
+        {GALLERY_PHOTOS.length === 0 ? (
           <div className="mt-14 grid place-items-center py-20 text-ink-400">
             <p>No photos yet.</p>
           </div>
-        ) : (
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredPhotos.map((photo, index) => (
-              <GalleryCard
-                key={photo.image}
-                photo={photo}
-                onClick={() => setLightboxIndex(index)}
-              />
-            ))}
-          </div>
-        )}
+        ) : currentPhoto ? (
+          <Reveal3D className="mt-12" delay={0.25}>
+            <div className="mx-auto max-w-6xl">
+              <div
+                className="group relative"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isSwiping.current) {
+                      isSwiping.current = false;
+                      return;
+                    }
+                    setLightboxOpen(true);
+                  }}
+                  className="relative block aspect-[4/3] w-full overflow-hidden rounded-3xl border border-gold-500/20 bg-ink-950 shadow-card focus:outline-none focus:ring-2 focus:ring-gold-400/70"
+                  aria-label={`Open photo: ${currentPhoto.caption}`}
+                >
+                  <AnimatePresence initial={false} mode="wait">
+                    <motion.img
+                      key={currentPhoto.image}
+                      src={currentPhoto.image}
+                      alt={currentPhoto.alt}
+                      loading={activeIndex === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover object-top"
+                      initial={{ opacity: 0, scale: 1.015 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                    />
+                  </AnimatePresence>
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/35 via-transparent to-transparent opacity-70" />
+                </button>
+
+                <CarouselArrow direction="previous" onClick={showPrevious} />
+                <CarouselArrow direction="next" onClick={showNext} />
+              </div>
+
+              <div className="mt-6 text-center">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-gold-600">{currentPhoto.category}</span>
+                <p className="mx-auto mt-3 max-w-4xl text-base leading-relaxed text-ink-200 sm:text-lg">
+                  {currentPhoto.caption}
+                </p>
+                <p className="mt-3 text-xs font-medium tracking-[0.18em] text-ink-400">
+                  {activeIndex + 1} / {filteredPhotos.length}
+                </p>
+                <div className="mt-3 flex items-center justify-center gap-1.5" aria-label="Gallery slide indicators">
+                  {filteredPhotos.map((photo, index) => (
+                    <button
+                      key={photo.image}
+                      type="button"
+                      onClick={() => setActiveIndex(index)}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        index === activeIndex ? 'w-7 bg-gold-500' : 'w-1.5 bg-ink-700 hover:bg-gold-500/60'
+                      }`}
+                      aria-label={`Show photo ${index + 1}`}
+                      aria-current={index === activeIndex}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-7 flex gap-3 overflow-x-auto px-1 pb-2 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {filteredPhotos.map((photo, index) => (
+                  <button
+                    key={photo.image}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    className={`group/thumb relative w-24 shrink-0 snap-start overflow-hidden rounded-xl border-2 bg-ink-950 transition-all duration-300 sm:w-32 ${
+                      index === activeIndex
+                        ? 'border-gold-500 shadow-glow-gold'
+                        : 'border-ink-700/60 opacity-65 hover:border-gold-500/50 hover:opacity-100'
+                    }`}
+                    aria-label={`Show photo ${index + 1}: ${photo.caption}`}
+                    aria-current={index === activeIndex}
+                  >
+                    <div className="aspect-[4/3]">
+                      <img
+                        src={photo.image}
+                        alt={photo.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/thumb:scale-105"
+                      />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </Reveal3D>
+        ) : null}
       </div>
 
-      {lightboxIndex !== null && filteredPhotos[lightboxIndex] && (
+      {lightboxOpen && currentPhoto && (
         <GalleryLightbox
           photos={filteredPhotos}
-          index={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
-          onPrevious={() => setLightboxIndex((index) => (index === null ? null : (index - 1 + filteredPhotos.length) % filteredPhotos.length))}
-          onNext={() => setLightboxIndex((index) => (index === null ? null : (index + 1) % filteredPhotos.length))}
+          index={activeIndex}
+          onClose={() => setLightboxOpen(false)}
+          onPrevious={showPrevious}
+          onNext={showNext}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
         />
       )}
     </section>
   );
 }
 
-function GalleryCard({ photo, onClick }: { photo: GalleryPhoto; onClick: () => void }) {
+function CarouselArrow({
+  direction,
+  onClick,
+}: {
+  direction: 'previous' | 'next';
+  onClick: () => void;
+}) {
+  const isPrevious = direction === 'previous';
+  const label = isPrevious ? 'Previous photo' : 'Next photo';
+  const Icon = isPrevious ? ChevronLeft : ChevronRight;
+
   return (
     <button
       type="button"
       onClick={onClick}
-      className="group relative overflow-hidden rounded-2xl border border-gold-500/15 bg-ink-950 text-left shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-glow-gold focus:outline-none focus:ring-2 focus:ring-gold-400/70"
-      aria-label={`Open photo: ${photo.caption}`}
+      className={`absolute top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-gold-300/50 bg-gold-500 text-ink-950 shadow-lg transition-all duration-300 hover:scale-110 hover:bg-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-200 sm:h-14 sm:w-14 ${
+        isPrevious ? 'left-3 sm:-left-7' : 'right-3 sm:-right-7'
+      }`}
+      aria-label={label}
     >
-      <div className="aspect-[4/3] overflow-hidden bg-ink-950">
-        <img
-          src={photo.image}
-          alt={photo.alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-        />
-      </div>
-      <div className="p-5">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-gold-600">{photo.category}</span>
-        <p className="mt-2 text-sm leading-relaxed text-ink-200">{photo.caption}</p>
-      </div>
+      <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={2.5} />
     </button>
   );
 }
@@ -138,14 +260,17 @@ function GalleryLightbox({
   onClose,
   onPrevious,
   onNext,
+  onTouchStart,
+  onTouchEnd,
 }: {
   photos: GalleryPhoto[];
   index: number;
   onClose: () => void;
   onPrevious: () => void;
   onNext: () => void;
+  onTouchStart: (event: TouchEvent<HTMLDivElement>) => void;
+  onTouchEnd: (event: TouchEvent<HTMLDivElement>) => void;
 }) {
-  const touchStartX = useRef<number | null>(null);
   const photo = photos[index];
 
   return (
@@ -155,16 +280,8 @@ function GalleryLightbox({
       aria-modal="true"
       aria-label="Gallery photo viewer"
       onClick={onClose}
-      onTouchStart={(event) => {
-        touchStartX.current = event.touches[0].clientX;
-      }}
-      onTouchEnd={(event) => {
-        if (touchStartX.current === null) return;
-        const distance = event.changedTouches[0].clientX - touchStartX.current;
-        if (distance > 50) onPrevious();
-        if (distance < -50) onNext();
-        touchStartX.current = null;
-      }}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       <div className="relative flex max-h-full w-full max-w-5xl flex-col items-center" onClick={(event) => event.stopPropagation()}>
         <button
