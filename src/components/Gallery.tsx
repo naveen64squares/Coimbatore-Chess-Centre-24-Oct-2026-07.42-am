@@ -145,6 +145,8 @@ export default function Gallery() {
                       key={currentPhoto.image}
                       src={currentPhoto.image}
                       alt={currentPhoto.alt}
+                      width={1200}
+                      height={900}
                       loading={activeIndex === 0 ? 'eager' : 'lazy'}
                       decoding="async"
                       className="absolute inset-0 h-full w-full object-contain"
@@ -203,6 +205,8 @@ export default function Gallery() {
                       <img
                         src={photo.image}
                         alt={photo.alt}
+                        width={320}
+                        height={240}
                         loading="lazy"
                         decoding="async"
                         className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/thumb:scale-105"
@@ -307,6 +311,8 @@ function GalleryLightbox({
           <img
             src={photo.image}
             alt={photo.alt}
+            width={1200}
+            height={900}
             className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain shadow-card"
           />
           <button

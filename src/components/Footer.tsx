@@ -14,6 +14,8 @@ export default function Footer() {
                 <img
                   src={LOGO_URL}
                   alt="Coimbatore Chess Centre logo"
+                  width={1032}
+                  height={556}
                   className="w-full h-full object-contain"
                 />
               </span>
@@ -54,9 +56,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold">
+            <h2 className="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold">
               Explore
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
                 ['About', '#about'],
@@ -75,17 +77,19 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold">
+            <h2 className="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold">
               Visit Us
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-ink-300">
               <li>
-                <a href="https://share.google/VnuAFUTGYCrfnunxi" target="_blank" rel="noopener noreferrer" className="hover:text-gold-700 transition-colors">
-                  109, Sri Lakshmi illam, Dr. Alagappa Road, near 6 Corner, Tatabad, Sivanandha Colony, Coimbatore, Tamil Nadu 641012, India
-                </a>
+                <address className="not-italic">
+                  <a href="https://share.google/VnuAFUTGYCrfnunxi" target="_blank" rel="noopener noreferrer" className="hover:text-gold-700 transition-colors">
+                    109, Sri Lakshmi illam, Dr. Alagappa Road, near 6 Corner, Tatabad, Sivanandha Colony, Coimbatore, Tamil Nadu 641012, India
+                  </a>
+                </address>
               </li>
               <li className="pt-2">
-                <a href="https://wa.me/919944898753" target="_blank" rel="noopener noreferrer" className="hover:text-gold-700 transition-colors">
+                <a href="tel:+919944898753" className="hover:text-gold-700 transition-colors">
                   +91 99448 98753
                 </a>
               </li>

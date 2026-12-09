@@ -142,7 +142,7 @@ export default function Contact() {
                 </span>
                 <div>
                   <div className="text-xs uppercase tracking-wider text-ink-400">{c.label}</div>
-                  <div className="mt-0.5 text-ink-100">{c.value}</div>
+                  <div className="mt-0.5 text-ink-100"><ContactValue contact={c} /></div>
                 </div>
               </div>
             ))}
@@ -310,6 +310,22 @@ export default function Contact() {
       </div>
     </section>
   );
+}
+
+function ContactValue({ contact }: { contact: (typeof contactInfo)[number] }) {
+  if (contact.label === 'Visit') {
+    return <address className="not-italic">{contact.value}</address>;
+  }
+
+  if (contact.label === 'Email') {
+    return <a href={`mailto:${contact.value}`} className="hover:text-gold-700 transition-colors">{contact.value}</a>;
+  }
+
+  if (contact.icon === Phone) {
+    return <a href={`tel:${contact.value.replace(/[^+\d]/g, '')}`} className="hover:text-gold-700 transition-colors">{contact.value}</a>;
+  }
+
+  return contact.value;
 }
 
 const inputCls = 'w-full rounded-xl bg-ink-950 border border-ink-700/60 px-4 py-3 text-ink-100 placeholder-ink-500 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500/40 transition-colors';

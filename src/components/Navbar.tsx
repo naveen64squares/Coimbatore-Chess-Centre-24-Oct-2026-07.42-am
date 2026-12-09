@@ -19,6 +19,8 @@ function LogoMark() {
       <img
         src={LOGO_URL}
         alt="Coimbatore Chess Centre logo"
+        width={1032}
+        height={556}
         className="w-full h-full object-contain"
       />
     </span>

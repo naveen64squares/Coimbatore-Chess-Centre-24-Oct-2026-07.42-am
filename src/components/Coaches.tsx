@@ -141,7 +141,9 @@ export default function Coaches() {
                 {c.img ? (
                   <img
                     src={c.img}
-                    alt={c.name}
+                    alt={`${c.name}, ${c.role}`}
+                    width={640}
+                    height={400}
                     loading="lazy"
                     className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-700"
                   />

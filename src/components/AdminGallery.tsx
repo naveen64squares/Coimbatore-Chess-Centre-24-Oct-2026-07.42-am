@@ -69,7 +69,7 @@ export default function AdminGallery() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <span className="text-xs uppercase tracking-[0.3em] text-gold-600">Admin Tools</span>
-            <h1 className="mt-2 font-display text-3xl font-semibold text-ink-50">Gallery Manager</h1>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink-50">Gallery Manager</h2>
           </div>
           {isAdmin && (
             <button
@@ -257,7 +257,7 @@ function AdminPanel() {
                 onClick={() => setViewerIndex(i)}
                 aria-label="View photo"
               >
-                <img src={p.url} alt={p.title || 'Gallery photo'} className="w-full h-full object-cover" loading="lazy" />
+                <img src={p.url} alt={p.title || 'Gallery photo'} width={640} height={480} className="w-full h-full object-cover" loading="lazy" />
               </button>
               <div className="absolute top-2 left-2 flex flex-col gap-1 items-start">
                 {p.category && (
@@ -466,7 +466,7 @@ function PhotoViewer({
         >
           <X className="w-6 h-6" />
         </button>
-        <img src={photo.url} alt={photo.title || ''} className="w-full rounded-xl" />
+        <img src={photo.url} alt={photo.title || 'Gallery photo'} width={1200} height={900} className="w-full rounded-xl" />
         <button
           onClick={() => onNav((index - 1 + photos.length) % photos.length)}
           className="absolute left-2 top-1/2 -translate-y-1/2 grid place-items-center w-10 h-10 rounded-full bg-ink-800/80 text-ink-100 hover:text-gold-300"
@@ -521,7 +521,7 @@ function EditModal({
         </div>
 
         <div className="mb-4 rounded-xl overflow-hidden max-h-48">
-          <img src={photo.url} alt="" className="w-full object-cover" />
+          <img src={photo.url} alt={photo.title || 'Gallery photo preview'} width={640} height={480} className="w-full object-cover" />
         </div>
 
         <form

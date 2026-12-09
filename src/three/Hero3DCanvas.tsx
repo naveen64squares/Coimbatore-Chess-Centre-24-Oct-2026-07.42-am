@@ -19,6 +19,8 @@ function HeroFallback() {
       <img
         src="https://images.pexels.com/photos/35300539/pexels-photo-35300539.jpeg?auto=compress&cs=tinysrgb&h=1200&w=1920"
         alt="Chess board with dramatic lighting"
+        width={1920}
+        height={1200}
         className="w-full h-full object-cover"
         loading="eager"
       />
