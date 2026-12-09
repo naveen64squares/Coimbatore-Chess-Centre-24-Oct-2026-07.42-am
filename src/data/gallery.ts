@@ -13,6 +13,18 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     alt: 'Harisha, a young chess student, receiving her 3rd place trophy at the 1st International Rapid Rating Chess Tournament',
   },
   {
+    image: '/gallery/harshi-4th-place-international-rapid-rating.jpg',
+    category: 'Tournament',
+    caption: 'Harshi secured 4th place with 5/9 in the 1st International Rapid Rating Chess Tournament, organised by the Coimbatore District Chess Association',
+    alt: 'Harshi, a young chess student, receiving her 4th place prize at the 1st International Rapid Rating Chess Tournament',
+  },
+  {
+    image: '/gallery/mithran-5th-place-district-level-chennai.jpg',
+    category: 'Tournament',
+    caption: 'Mithran secured 5th place with 5/6 in a District Level Chess Tournament, Chennai',
+    alt: 'Mithran, a young chess student, receiving his 5th place prize at a district level chess tournament in Chennai',
+  },
+  {
     image: '/gallery/nitin-6th-place-state-level-chennai.jpg',
     category: 'Tournament',
     caption: "Nitin secured 6th place with 4/6 in the State Level Children's Chess Tournament at Mohamed Sathak College of Arts and Science, Chennai",
