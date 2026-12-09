@@ -21,25 +21,32 @@
 - Coaching cards: feature lists with batch size, frequency, platform/location, languages; each has a WhatsApp booking button.
 - Subtle labels with Lucide sparkle icon used in place of removed price figures.
 - Warm cream and amber color theme site-wide; amber is the accent for interactive elements.
-- **Gallery (redesigned as hero carousel):** single large featured photo (16:9/4:3, rounded corners, soft shadow, cover/contain) instead of a grid; bold circular amber prev/next arrows with hover effect, looping; fade/slide transitions; category tag + caption kept below photo; horizontally scrollable thumbnail row (lazy-loaded, active highlighted in amber); photo counter (e.g. "3 / 12") and dot indicators; swipe on mobile, arrow-key support on desktop; optional 5s autoplay that pauses on hover/touch and stops after arrow clicks; mobile: full-width photo with arrows overlaid on edges; photos keep click-to-lightbox, with a safeguard so swipes don't trigger the lightbox; alt text on every image.
-- Gallery photos, captions, and category tags (e.g. "TOURNAMENT") are existing content — never modify them.
+- **Gallery (hero-style carousel):**
+  - Featured photo (object-fit: contain, no cropping) on a soft neutral background so empty bars aren't jarring. Responsive frame: desktop ~50% page width (max ~640–720px, max-height 50vh), centered; tablet (768px) max-width 80%; mobile (390px) full width with max-height 40vh.
+  - Prev/next arrows: gold/amber, vertically centered on the photo, positioned just outside the photo edges on desktop, overlaid inside the edges on mobile.
+  - Category tag, caption, "n / total" counter, and dot indicators sit directly under the photo; caption and dots must be visible without scrolling on a laptop screen.
+  - Floating phone and "Ask AI" buttons must never overlap the arrows.
+  - Looping; fade/slide transitions; horizontally scrollable thumbnail row (lazy-loaded, active highlighted in amber); dot indicators; swipe on mobile, arrow-key support; optional 5s autoplay pausing on hover/touch; click-to-lightbox with swipe safeguard; alt text on all images.
+  - Gallery photos, captions, category tags, and dates are existing content — never modify them.
 - Aesthetic goal: beautiful, production-worthy, not cookie-cutter (per `.bolt/prompt`).
 
 ## Decisions, constraints & rationale
 
-- All numeric prices and currency amounts (INR and USD) removed site-wide; replaced with "Fee Details on Request" labels — business decision to quote fees privately via WhatsApp.
-- Currency switcher (INR/USD) removed from TopBar because it no longer has prices to toggle.
-- WhatsApp pre-filled booking messages must name the selected batch but must never include price numbers.
+- All prices removed site-wide; replaced with "Fee Details on Request" labels — fees quoted privately via WhatsApp. WhatsApp pre-filled booking messages name the batch but never include prices.
+- Currency switcher removed from TopBar (no prices to toggle).
 - n8n chatbot webhook URL is fixed and must never be altered: `https://xesexi1002.app.n8n.cloud/webhook/cb70c9f5-8d7d-4c07-a71b-dd8179de1019/chat`.
 - A hidden Admin button exists on the site — must be preserved in any edit.
-- Scope discipline: user often requests section-scoped changes (e.g. gallery-only redesign); other sections, text, colors, and fonts must stay untouched.
-- Deploy path: sync Bolt → GitHub → Vercel auto-deploy. Git commands cannot be run directly from Bolt; user syncs via Bolt UI.
-- Offline classes located in Tatabad, Coimbatore; online classes via Zoom & Lichess.
+- **Gallery ordering:** every entry in `src/data/gallery.ts` now has a `date` field (YYYY-MM-DD); slider and all filters ("All", "Tournament", "Trophy") sort descending by date — newest first; slider opens on the newest photo. User-provided placeholder dates (2026-09-27 → 2026-12-09) will be corrected later by the user.
+- Scope discipline: user requests section-scoped changes; other sections, text, colors, and fonts must stay untouched (explicitly reaffirmed for gallery work).
+- Deploy path: sync Bolt → GitHub → Vercel auto-deploy; user syncs via Bolt UI (no direct git from Bolt).
+- Offline classes in Tatabad, Coimbatore; online classes via Zoom & Lichess.
 
 ## Open questions & assumptions
 
-- Whether prices will be reintroduced later (currently fully hidden by design); if so, currency switcher may need restoration.
-- Exact set of languages offered per program assumed from existing card data; verify if programs change.
-- Assumes the n8n chatbot does not independently surface prices; only the site code was audited.
+- Prices may be reintroduced later; currency switcher may need restoration.
+- Exact languages per program assumed from existing card data; verify if programs change.
+- Assumes the n8n chatbot does not independently surface prices.
 - GitHub repo and Vercel project details not yet confirmed in memory.
-- Gallery autoplay state (kept on/off) and exact final easing preferences not user-confirmed beyond the spec.
+- Gallery autoplay state (kept on/off) and exact easing preferences not user-confirmed beyond spec.
+- Gallery dates are user-supplied placeholders ("I'll correct them later if needed"); confirm which of the two 2026-12-09 photos (mithran, harshi) actually exist in the data.
+- Latest gallery resizing implemented without visual verification on real devices (1440/768/390px); user should confirm arrow placement, caption visibility on laptop, and no overlap with floating buttons.

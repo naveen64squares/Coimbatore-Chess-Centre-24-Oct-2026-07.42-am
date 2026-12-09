@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Reveal3D } from '@/components/Motion';
 import { GALLERY_PHOTOS, type GalleryPhoto } from '@/data/gallery';
 
+const SORTED_GALLERY_PHOTOS = [...GALLERY_PHOTOS].sort((a, b) => b.date.localeCompare(a.date));
+
 const FILTERS = ['All', 'Tournament', 'Trophy', 'Training', 'Event', 'News'] as const;
 
 type Filter = (typeof FILTERS)[number];
@@ -16,12 +18,12 @@ export default function Gallery() {
   const isSwiping = useRef(false);
 
   const availableFilters = useMemo<Filter[]>(
-    () => FILTERS.filter((item) => item === 'All' || GALLERY_PHOTOS.some((photo) => photo.category === item)),
+    () => FILTERS.filter((item) => item === 'All' || SORTED_GALLERY_PHOTOS.some((photo) => photo.category === item)),
     []
   );
 
   const filteredPhotos = useMemo(
-    () => (filter === 'All' ? GALLERY_PHOTOS : GALLERY_PHOTOS.filter((photo) => photo.category === filter)),
+    () => (filter === 'All' ? SORTED_GALLERY_PHOTOS : SORTED_GALLERY_PHOTOS.filter((photo) => photo.category === filter)),
     [filter]
   );
 
@@ -114,7 +116,7 @@ export default function Gallery() {
           ))}
         </Reveal3D>
 
-        {GALLERY_PHOTOS.length === 0 ? (
+        {SORTED_GALLERY_PHOTOS.length === 0 ? (
           <div className="mt-14 grid place-items-center py-20 text-ink-400">
             <p>No photos yet.</p>
           </div>
@@ -122,7 +124,7 @@ export default function Gallery() {
           <Reveal3D className="mt-12" delay={0.25}>
             <div className="mx-auto max-w-6xl">
               <div
-                className="group relative"
+                className="group relative mx-auto w-full sm:max-w-[80vw] lg:max-w-[50vw]"
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
@@ -135,7 +137,7 @@ export default function Gallery() {
                     }
                     setLightboxOpen(true);
                   }}
-                  className="relative block aspect-[4/3] w-full overflow-hidden rounded-3xl border border-gold-500/20 bg-ink-950 shadow-card focus:outline-none focus:ring-2 focus:ring-gold-400/70"
+                  className="relative block h-[40vh] max-h-[40vh] w-full overflow-hidden rounded-3xl border border-gold-500/20 bg-ink-800/40 shadow-card focus:outline-none focus:ring-2 focus:ring-gold-400/70 sm:h-[50vh] sm:max-h-[50vh]"
                   aria-label={`Open photo: ${currentPhoto.caption}`}
                 >
                   <AnimatePresence initial={false} mode="wait">
@@ -145,7 +147,7 @@ export default function Gallery() {
                       alt={currentPhoto.alt}
                       loading={activeIndex === 0 ? 'eager' : 'lazy'}
                       decoding="async"
-                      className="absolute inset-0 h-full w-full object-cover object-top"
+                      className="absolute inset-0 h-full w-full object-contain"
                       initial={{ opacity: 0, scale: 1.015 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
